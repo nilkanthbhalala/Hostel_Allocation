@@ -58,15 +58,15 @@ Student_Hostel_Room_Allocation/
 
 Replace the reserved seed addresses in `db/insert_hostel.sql` with real, separate accounts: one Estate employee email and one student email. Use the same accounts as OAuth test users. The sample includes a non-Estate employee to demonstrate rejection.
 
-Run the scripts once, in this order:
+From the project root, run the scripts in this order. The schema and seed scripts can be run again safely; existing named constraints, indexes, and seed rows are skipped.
 
 ```bash
-mysql -u root -p < create_hostel.sql
-mysql -u root -p < alter_hostel.sql
-mysql -u root -p < insert_hostel.sql
+mysql -u root -p < db/create_hostel.sql
+mysql -u root -p < db/alter_hostel.sql
+mysql -u root -p < db/insert_hostel.sql
 ```
 
-`create_hostel.sql` does not drop or reset an existing database. The `alter` and `insert` scripts are intended to run once on a fresh schema. Back up data before any manual reset.
+Here, `root` is the MySQL login account. The scripts create and select the project database named `hostel_db`; it is separate from the MySQL login. `create_hostel.sql` does not drop or rebuild existing tables. If `hostel_db` contains tables from an older, different schema, use a new empty database for a clean install or migrate those tables before starting the backend. Back up data before any manual reset.
 
 ### 3. Start the backend
 

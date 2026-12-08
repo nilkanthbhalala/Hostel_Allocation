@@ -1,18 +1,18 @@
 USE hostel_db;
 
-INSERT INTO Departments (name, capacity) VALUES
+INSERT IGNORE INTO Departments (name, capacity) VALUES
     ('Estate',   10),
     ('Accounts', 10);
 
 -- Estate employees => ADMIN role. Accounts employee => should be denied.
-INSERT INTO Employees (first_name, last_name, email, title, department_id) VALUES
+INSERT IGNORE INTO Employees (first_name, last_name, email, title, department_id) VALUES
     ('Nilkanth',   'Bhalala', 'nilkanthbhalala1@gmail.com', 'Estate',
         (SELECT department_id FROM Departments WHERE name = 'Estate')),
     ('Neel', 'Bhalala',   'nilkanthbhalala9999@gmail.com', 'Accountant',
         (SELECT department_id FROM Departments WHERE name = 'Accounts'));
 
 -- Student #1 is your NORMAL USER test account (has a room allocated below).
-INSERT INTO Students (roll_number, first_name, last_name, email) VALUES
+INSERT IGNORE INTO Students (roll_number, first_name, last_name, email) VALUES
     ('MT2026129', 'Pulin',  'Mori', 'nilkanth.resume@gmail.com'),
     ('MT2026063', 'Pratap',   'Odedara',  'student.two@example.com'),
     ('MT2026083', 'Rushi',  'Sinh',   'student.three@example.com'),
@@ -22,7 +22,7 @@ INSERT INTO Students (roll_number, first_name, last_name, email) VALUES
 
 -- 5 allocated, 31 available.
 -- Student #6 has no room allocated
-INSERT INTO Hostel (name, floor, room_number, student_id) VALUES
+INSERT IGNORE INTO Hostel (name, floor, room_number, student_id) VALUES
     ('Lilavati Hostel', 1, '101', (SELECT student_id FROM Students WHERE roll_number = 'MT2026129')),
     ('Lilavati Hostel', 1, '102', NULL),
     ('Lilavati Hostel', 1, '103', NULL),
