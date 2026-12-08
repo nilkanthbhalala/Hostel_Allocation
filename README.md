@@ -58,7 +58,7 @@ Student_Hostel_Room_Allocation/
 
 Replace the reserved seed addresses in `db/insert_hostel.sql` with real, separate accounts: one Estate employee email and one student email. Use the same accounts as OAuth test users. The sample includes a non-Estate employee to demonstrate rejection.
 
-From the project root, run the scripts in this order. The schema and seed scripts can be run again safely; existing named constraints, indexes, and seed rows are skipped.
+From the project root, run the scripts in this order. The schema script skips existing named constraints and indexes. The seed script updates matching student rows and skips duplicate departments, employees, and rooms; it does not remove old rows that are absent from the current seed.
 
 ```bash
 mysql -u root -p < db/create_hostel.sql

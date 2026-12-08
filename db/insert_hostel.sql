@@ -12,13 +12,18 @@ INSERT IGNORE INTO Employees (first_name, last_name, email, title, department_id
         (SELECT department_id FROM Departments WHERE name = 'Accounts'));
 
 -- Student #1 is your NORMAL USER test account (has a room allocated below).
-INSERT IGNORE INTO Students (roll_number, first_name, last_name, email) VALUES
+INSERT INTO Students (roll_number, first_name, last_name, email) VALUES
     ('MT2026129', 'Pulin',  'Mori', 'nilkanth.resume@gmail.com'),
     ('MT2026063', 'Pratap',   'Odedara',  'student.two@example.com'),
     ('MT2026083', 'Rushi',  'Sinh',   'student.three@example.com'),
     ('MT2026005', 'Akshath',   'Patel',  'student.four@example.com'),
     ('MT2026009', 'Tirth',  'Patel',  'student.five@example.com'),
-    ('MT2026050', 'Krish',  'Vaghashiya',  'student.six@example.com');
+    ('MT2026050', 'Krish',  'Vaghashiya',  'student.six@example.com')
+ON DUPLICATE KEY UPDATE
+    roll_number = VALUES(roll_number),
+    first_name = VALUES(first_name),
+    last_name = VALUES(last_name),
+    email = VALUES(email);
 
 -- 5 allocated, 31 available.
 -- Student #6 has no room allocated
